@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多见面</title>
+    <style>
+        /* 基础样式 - 极简 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            min-height: 100vh;
+            background-image: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%);            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .control-panel {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .btn:active { transform: scale(0.95); }
+        .btn-gen { background: #4cb3f8; color: white; }
+        .btn-clear { background: #f37ba9; color: white; }
+
+        /* 弹窗样式 - 极简动画 */
+        .popup {
+            position: fixed;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            animation: fadeIn 0.3s ease-out;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .title {
+            color: #ECF0F1;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            color: #95A5A6;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+<div class="control-panel">
+    <h1 class="title">✨ 控制台 ✨</h1>
+    <button class="btn btn-gen" id="genBtn">🚀 生成祝福</button>
+    <button class="btn btn-clear" id="clearBtn">🧹 清空所有</button>
+</div>
+
+<script src="blessing.js"></script>
+</body>
+</html>
